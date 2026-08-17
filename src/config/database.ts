@@ -1,6 +1,5 @@
 import { Pool } from 'pg';
 
-// On configure la passerelle vers votre PostgreSQL
 export const pool = new Pool({
   user: 'valisoa',
   host: 'localhost',

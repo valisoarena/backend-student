@@ -4,30 +4,29 @@ import { Student } from '../models/studentModel';
 export class StudentService {
   private repo = new StudentRepository();
 
-  public getAllStudent(): Student[] {
-    return this.repo.findAll();
+  public async getAllStudent(): Promise<Student[]> {
+    return await this.repo.findAll();
   }
 
-  public getOneStudent(id: number): Student | null {
-    return this.repo.findById(id);
+  public async getOneStudent(id: number): Promise<Student | null> {
+    return await this.repo.findById(id);
   }
 
-  public addStudent(firstName: string, lastName: string, age: number): Student | null {
-    if (firstName === "" || lastName === "" || age === null) {
+  public async addStudent(firstName: string, lastName: string, age: number): Promise<Student | null> {
+    if (firstName === "" || lastName === "" || age === null || age === undefined) {
       return null;
     }
-    return this.repo.create(firstName, lastName, age);
+    return await this.repo.create(firstName, lastName, age);
   }
 
-  public modifyStudent(id: number, firstName: string, lastName: string, age: number): Student | null {
-    if (firstName === "" || lastName === "" || age === null) {
+  public async modifyStudent(id: number, firstName: string, lastName: string, age: number): Promise<Student | null> {
+    if (firstName === "" || lastName === "" || age === null || age === undefined) {
       return null;
     }
-
-    return this.repo.update(id, firstName, lastName, age);
+    return await this.repo.update(id, firstName, lastName, age);
   }
 
-  public deleteStudent(id: number): boolean {
-    return this.repo.delete(id);
+  public async deleteStudent(id: number): Promise<boolean> {
+    return await this.repo.delete(id);
   }
 }

@@ -4,11 +4,10 @@ import { Student } from "../models/studentModel";
 export class StudentRepository {
 
   public async findAll(): Promise<Student[]> {
-    const resultat = await pool.query('SELECT * FROM students ORDER BY id ASC');
+    const resultat = await pool.query('SELECT * FROM students');
     return resultat.rows;
   }
 
-  // 2. Chercher un étudiant par son ID
   public async findById(id: number): Promise<Student | null> {
     const resultat = await pool.query('SELECT * FROM students WHERE id = $1', [id]);
     if (resultat.rows.length > 0) {
@@ -36,7 +35,6 @@ export class StudentRepository {
     return null;
   }
 
-  // 5. Supprimer un étudiant
   public async delete(idDelete: number): Promise<boolean> {
     const resultat = await pool.query('DELETE FROM students WHERE id = $1', [idDelete]);
     if (resultat.rowCount !== null && resultat.rowCount > 0) {
