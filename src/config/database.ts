@@ -1,17 +1,17 @@
 import { Pool } from 'pg';
 
 export const pool = new Pool({
-  user: 'valisoa',
-  host: 'localhost',
-  database: 'student_endpoint',
-  password: 'Rakotomalala10',
-  port: 5432,
+  user: process.env.DB_USER,
+  host: process.env.DB_HOST,
+  database: process.env.DB_DATABASE,
+  password: process.env.DB_PASSWORD,
+  port: Number(process.env.DB_PORT),
 });
 
 pool.connect((error) => {
   if (error) {
-    console.log("❌ Error of connexion Postgres : " + error.message);
+    console.log(" Error of connexion Postgres : " + error.message);
   } else {
-    console.log("✅ the connection is effected");
+    console.log("the connection is effected");
   }
 });
